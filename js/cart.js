@@ -1,0 +1,11 @@
+document.addEventListener("DOMContentLoaded",()=>{
+ const host=document.getElementById("cartContent"),sum=document.getElementById("cartSummary");
+ function render(){if(!host)return;const c=getCart(),q=c.quantity||0,v=selectedVariant(c.variant);if(!q){host.innerHTML='<div class="empty"><h2>Your cart is waiting</h2><p>Add the herbal hair oil to get started.</p><a class="btn btn-primary" href="product.html">Explore the product</a></div>';sum.classList.add("hidden");return}
+ sum.classList.remove("hidden");host.innerHTML=`<div class="cart-item"><div class="cart-item-main"><a class="cart-product-photo" href="product.html"><img src="images/base-oils.webp" alt="Neyra Naturals Herbal Hair Oil" data-product-image></a><div class="cart-item-info"><strong class="cart-product-name">${STORE.productName}</strong><div class="cart-variant-line"><span>Size: ${v.size}</span><span class="cart-original-price">${money(v.pricePaise*120/100)}</span></div><strong class="cart-current-price">${money(v.pricePaise)}</strong><p class="cart-offer"><span aria-hidden="true">■</span> HAIR OIL SPECIAL OFFER</p><div class="quantity" aria-label="Quantity"><button id="minus" aria-label="Decrease quantity">−</button><span>${q}</span><button id="plus" aria-label="Increase quantity">+</button></div></div></div><div class="cart-item-options"><label for="cartVariant">Change size</label><select id="cartVariant"><option value="100">100 ml — ₹275</option><option value="200">200 ml — ₹550</option><option value="500">500 ml — ₹1,375</option></select></div></div>`;
+ const vs=document.getElementById("cartVariant");vs.value=c.variant;vs.onchange=()=>{setCart({...getCart(),variant:vs.value});render()};
+ document.getElementById("minus").onclick=()=>{setCartQuantity(q-1);render()};document.getElementById("plus").onclick=()=>{setCartQuantity(q+1);render()};host.querySelectorAll("img[data-product-image]").forEach(setImageFallback);
+ document.getElementById("sub").textContent=money(cartSubtotal());document.getElementById("ship").textContent=v.shippingPaise===0?"—":"To be confirmed";document.getElementById("grand").textContent=money(cartSubtotal());
+ }
+ document.getElementById("cartWhatsApp")?.addEventListener("click",()=>openWhatsApp(cartWhatsAppMessage()));
+ render();
+});

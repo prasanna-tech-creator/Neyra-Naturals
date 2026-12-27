@@ -1,0 +1,8 @@
+Add the approved real product photographs here:
+- hair-oil-main.jpg
+- hair-oil-side.jpg
+- hair-oil-back.jpg
+- banner.jpg
+- logo.png (optional)
+
+Do not use generic stock photos as if they depict the actual product.
